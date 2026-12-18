@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · AI Math Proofs</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/mark.svg' | relative_url }}" type="image/svg+xml">
+  <meta name="description" content="{{ page.abstract | escape }}">
+  {% unless page.status == 'Withdrawn' %}
+  <meta name="citation_title" content="{{ page.title | escape }}">
+  {% for author in page.authors %}<meta name="citation_author" content="{{ author | escape }}">
+  {% endfor %}<meta name="citation_publication_date" content="{{ page.released | date: '%Y/%m/%d' }}">
+  <meta name="citation_pdf_url" content="{{ page.dir | append: 'proof.pdf' | absolute_url }}">
+  {% if page.doi and page.doi != "" %}<meta name="citation_doi" content="{{ page.doi | escape }}">{% endif %}
+  {% endunless %}
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" width="33" height="33" alt="">AI Math Proofs</a>
+  <nav aria-label="Main"><a href="{{ '/' | relative_url }}#index">Proof index</a><a href="{{ '/' | relative_url }}#review">Review guide</a><a href="{{ site.repo_url }}">GitHub ↗</a></nav>
+</header>
+<main class="paper">
+  <div class="small">{{ page.problem | escape }} · {{ page.subject | escape }}</div>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.authors.size > 0 %}<p class="authors">{{ page.authors | join: ', ' | escape }}</p>{% endif %}
+  <div class="meta"><span class="status">{{ page.status | escape }}</span> · {{ page.released | date: '%e %B %Y' }} · Version {{ page.version | escape }}</div>
+  {% if page.status == 'Withdrawn' %}
+  <p class="notice"><strong>Withdrawn.</strong> {{ page.verification | escape }}</p>
+  {% else %}
+  <h2>Abstract</h2>
+  <p>{{ page.abstract | escape }}</p>
+  <p class="links"><a class="pdf" href="proof.pdf">Read the proof (PDF) ↗</a>
+  {% if page.doi and page.doi != "" %}<a href="https://doi.org/{{ page.doi | escape }}">DOI {{ page.doi | escape }}</a>{% endif %}</p>
+  {% endif %}
+  <p class="note"><strong>Source.</strong> {{ page.reference | escape }}</p>
+  {{ content }}
+  <h2>Contributions and checks</h2>
+  <p><strong>AI contribution.</strong> {{ page.ai_role | escape }}</p>
+  <p><strong>Human contribution.</strong> {{ page.human_role | escape }}</p>
+  {% unless page.status == 'Withdrawn' %}<p><strong>Verification.</strong> {{ page.verification | escape }}</p>
+  <h2>Cite this version</h2>
+  <p class="note">{% if page.authors.size > 0 %}{{ page.authors | join: ', ' | escape }}. {% endif %}“{{ page.title | escape }}.” <i>AI Math Proofs</i>, v{{ page.version | escape }}, {{ page.released | date: '%Y' }}. <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a></p>
+  <details><summary>BibTeX</summary><pre>@misc{proof-{{ page.dir | split: '/' | last }}-v{{ page.version | escape }},
+  title = { {{- page.title | escape -}} },
+{% if page.authors.size > 0 %}  author = { {{- page.authors | join: ' and ' | escape -}} },
+{% endif %}  year = { {{- page.released | date: '%Y' -}} },
+  note = {AI Math Proofs, version {{ page.version | escape }}},
+{% if page.doi and page.doi != "" %}  doi = { {{- page.doi | escape -}} },
+{% endif %}  url = { {{- page.url | absolute_url -}} }
+}</pre></details>
+  {% endunless %}
+</main>
+<footer><a href="{{ '/' | relative_url }}">← All proofs</a><a href="{{ site.repo_url }}/issues/new?title={{ page.problem | url_encode }}">Report a correction ↗</a></footer>
+</body>
+</html>
