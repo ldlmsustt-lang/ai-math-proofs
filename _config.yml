@@ -1,0 +1,14 @@
+title: AI Math Proofs
+description: An archive of mathematical problems solved with AI, with full proofs, sources, and verification notes.
+url: "https://ldlmsustt-lang.github.io"
+baseurl: "/ai-math-proofs"
+repository: ldlmsustt-lang/ai-math-proofs
+repo_url: "https://github.com/ldlmsustt-lang/ai-math-proofs"
+plugins:
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - entry-template.txt
+  - paper-template.tex
+kramdown:
+  math_engine: null

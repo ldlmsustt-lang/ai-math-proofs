@@ -1,0 +1,96 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Math Proofs · Mathematical problems solved with AI</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/mark.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" width="33" height="33" alt="">AI Math Proofs</a>
+  <nav aria-label="Main"><a href="#index">Proof index</a><a href="#review">Review guide</a><a href="{{ site.repo_url }}">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Mathematical proofs<br>found with <em>AI</em></h1>
+      <p>Each entry pairs a problem with its full proof and explains what the AI contributed, what people contributed, and how the argument was checked.</p>
+    </div>
+    <img class="surface" src="{{ '/surface.svg' | relative_url }}" alt="A wireframe of a helicoid, drawn with straight lines rotating around a vertical axis.">
+  </section>
+  {% assign papers = site.pages | where: 'layout', 'proof' | sort: 'released' | reverse %}
+  <section id="index">
+    <div class="section-title">
+      <h2>Proof index</h2>
+      {% if papers.size > 0 %}
+      <div class="tools" id="tools" hidden>
+        <input id="search" type="search" aria-label="Search proofs" placeholder="Title, problem, topic, author…">
+        <select aria-label="Filter by verification" id="status">
+          <option value="">All statuses</option>
+          <option>Proposed</option><option>Human-checked</option><option>Formally verified</option><option>Withdrawn</option>
+        </select>
+      </div>
+      {% endif %}
+    </div>
+    {% for p in papers %}
+    <article class="record" data-status="{{ p.status | escape }}" data-extra="{{ p.keywords | join: ' ' | escape }} {{ p.abstract | escape }} {{ p.ai_role | escape }} {{ p.reference | escape }}">
+      <div>
+        <span class="small">{{ p.subject | escape }} · {{ p.problem | escape }}</span>
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+        <div class="meta">{% if p.authors.size > 0 %}{{ p.authors | join: ', ' | escape }} · {% endif %}{{ p.released | date: '%e %b %Y' }} · v{{ p.version | escape }}</div>
+      </div>
+      <div class="links"><span class="status">{{ p.status | escape }}</span>
+        {% unless p.status == 'Withdrawn' %}<a href="{{ p.dir | append: 'proof.pdf' | relative_url }}" aria-label="PDF of {{ p.title | escape }}">PDF ↗</a>{% endunless %}
+      </div>
+    </article>
+    {% else %}
+    <p class="empty">No proofs have been published yet.</p>
+    {% endfor %}
+    <p id="no-match" role="status" hidden>No proofs match these filters. <button type="button" id="reset">Clear filters</button></p>
+  </section>
+  <section id="review">
+    <h2>Review guide</h2>
+    <dl class="guide">
+      <div><dt>Proposed</dt><dd>A complete argument is available. Independent verification is pending.</dd></div>
+      <div><dt>Human-checked</dt><dd>A person has checked the full argument. The entry describes the scope of that review.</dd></div>
+      <div><dt>Formally verified</dt><dd>A proof assistant has checked a formal statement. The entry links to the code and identifies the statement checked.</dd></div>
+    </dl>
+    <p class="note">A withdrawn entry keeps its original link and explains the reason for withdrawal. <a href="{{ site.repo_url }}/issues/new">Report a gap or correction ↗</a></p>
+  </section>
+</main>
+<footer><span>AI Math Proofs</span><a href="{{ site.repo_url }}#adding-a-proof">How to add a proof ↗</a></footer>
+{% if papers.size > 0 %}
+<script>
+  const search = document.getElementById('search');
+  const select = document.getElementById('status');
+  const rows = Array.from(document.querySelectorAll('.record'));
+  const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const texts = rows.map(r => normalize(r.textContent + ' ' + r.dataset.extra));
+  function filter() {
+    const terms = normalize(search.value.trim()).split(/\s+/);
+    rows.forEach((row, i) => {
+      row.hidden = !terms.every(t => texts[i].includes(t)) ||
+                   (select.value !== '' && select.value !== row.dataset.status);
+    });
+    document.getElementById('no-match').hidden = rows.some(row => !row.hidden);
+  }
+  document.getElementById('tools').hidden = false;
+  search.addEventListener('input', filter);
+  select.addEventListener('change', filter);
+  document.getElementById('reset').addEventListener('click', () => {
+    search.value = select.value = '';
+    filter();
+    search.focus();
+  });
+  filter();
+</script>
+{% endif %}
+</body>
+</html>

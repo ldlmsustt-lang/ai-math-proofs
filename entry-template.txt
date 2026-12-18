@@ -1,0 +1,38 @@
+---
+layout: proof
+title: "Descriptive paper title including the problem name or number"
+problem: "Source and exact problem identifier"
+reference: "Original publication, edition, page and permanent link if available"
+subject: "Primary subject"
+keywords: ["keyword", "alternative problem name"]
+authors: []
+released: "YYYY-MM-DD"
+version: "1"
+status: "Proposed"
+abstract: >-
+  Replace this paragraph with the complete abstract. State the result, its
+  scope and the main idea. Use the same wording as the PDF.
+ai_role: >-
+  Identify the model if known and describe the argument or steps it supplied.
+human_role: >-
+  Describe the human contribution, including any repairs or checks.
+verification: >-
+  Explain what has been checked, by whom and which steps remain in question.
+doi: ""
+---
+
+## Problem
+
+State the precise hypotheses and conclusion in your own words. Link to the original problem.
+
+## Result
+
+Describe what is proved and how it relates to the original question.
+
+## Proof idea
+
+Give the key argument. Use inline notation such as $x^2$ or a display such as $$x^2$$ on its own line.
+
+## Revision history
+
+- Version 1. First public version.
